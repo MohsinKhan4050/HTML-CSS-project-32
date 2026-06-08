@@ -1,0 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    border-radius: 10px;
+    margin: 0 20px;
+    position: relative;
+}
+
+.container p {
+    line-height: 35px;
+    text-align: justify;
+}
+
+.tooltip {
+    color: blue;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.tooltip-text {
+    position: absolute;
+    width: max-content;
+    padding: 0 15px;
+    visibility: hidden;
+    background: blue;
+    color: #fff;
+    border-radius: 15px;
+    left: 50%;
+    bottom: 35px;
+    transform: translate(-40%, -20%);
+    text-align: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+
+}
+
+.tooltip-text::before {
+    content: "";
+    position: absolute;
+    border-width: 8px;
+    border-style: solid;
+    border-color: blue transparent transparent transparent;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
